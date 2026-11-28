@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bishal AI Work Bot</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101827;color:white;
+ font-family:Arial,sans-serif;padding:20px;
+}
+.container{max-width:650px;margin:auto}
+header{text-align:center;padding:25px 5px}
+h1{color:#55d6be}
+.card{
+ background:#1d2a3d;padding:18px;
+ border-radius:14px;margin:15px 0;
+}
+select,textarea{
+ width:100%;padding:13px;margin:10px 0;
+ border:0;border-radius:8px;font-size:16px;
+}
+textarea{height:110px}
+button{
+ background:#13b89b;color:white;border:0;
+ padding:13px;border-radius:8px;
+ font-size:16px;width:100%;cursor:pointer;
+}
+#result{white-space:pre-wrap;line-height:1.6}
+.small{color:#aebbd0;text-align:center}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>🤖 Bishal AI Work Bot</h1>
+<p>তোমার অনলাইন কাজের স্মার্ট সহকারী</p>
+</header>
+
+<div class="card">
+<h3>কোন কাজ করতে চাও?</h3>
+<select id="task">
+<option value="data">Data Entry</option>
+<option value="translate">Translation</option>
+<option value="content">Content Writing</option>
+<option value="client">Client Work</option>
+<option value="job">Online Job Help</option>
+</select>
+
+<h3>কাজের বিস্তারিত লিখো</h3>
+<textarea id="details" placeholder="এখানে তোমার কাজের নির্দেশনা লিখো..."></textarea>
+
+<button onclick="generate()">কাজ তৈরি করো</button>
+</div>
+
+<div class="card">
+<h3>📄 তোমার কাজের ফলাফল</h3>
+<div id="result">এখানে তোমার ফলাফল দেখা যাবে।</div>
+<button onclick="copyResult()">কপি করো</button>
+</div>
+
+<p class="small">Bishal AI Work Bot | Free Version</p>
+</div>
+
+<script>
+function generate(){
+ const task=document.getElementById("task").value;
+ const details=document.getElementById("details").value.trim();
+ const result=document.getElementById("result");
+
+ if(!details){
+ result.innerText="আগে কাজের বিস্তারিত লিখো।";
+ return;
+ }
+
+ let title="";
+ if(task==="data") title="Data Entry";
+ if(task==="translate") title="Translation";
+ if(task==="content") title="Content Writing";
+ if(task==="client") title="Client Work";
+ if(task==="job") title="Online Job Help";
+
+ result.innerText=
+ "কাজের ধরন: "+title+
+ "\n\nতোমার নির্দেশনা:\n"+details+
+ "\n\nAI-কে দেওয়ার জন্য প্রস্তুত Prompt:\n"+
+ "তুমি একজন দক্ষ "+title+
+ " সহকারী। নিচের কাজটি সহজভাবে সম্পন্ন করতে সাহায্য করো:\n"+
+ details+
+ "\n\nউত্তর বাংলায় সহজভাবে দাও।";
+}
+
+function copyResult(){
+ const text=document.getElementById("result").innerText;
+ if(navigator.clipboard){
+ navigator.clipboard.writeText(text)
+ .then(()=>alert("কপি হয়েছে!"))
+ .catch(()=>alert("কপি করা যায়নি।"));
+ }
+}
+</script>
+</body>
+</html>
